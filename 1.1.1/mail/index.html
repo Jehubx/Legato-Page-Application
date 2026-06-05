@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="shortcut icon" href="../img/favicon.ico">
+  <title>Sending Mail - Legato Framework | iXluda-Tech</title>
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
+
+  <link rel="stylesheet" href="../css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../css/theme_extra.css" type="text/css" />
+  <link rel="stylesheet" href="../css/highlight.css">
+  
+  <script>
+    // Current page data
+    var mkdocs_page_name = "Sending Mail";
+    var mkdocs_page_input_path = "mail.md";
+    var mkdocs_page_url = "/mail/";
+  </script>
+  
+  <script src="../js/jquery-2.1.1.min.js"></script>
+  <script src="../js/modernizr-2.8.3.min.js"></script>
+  <script type="text/javascript" src="../js/highlight.pack.js"></script> 
+  
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+      <div class="wy-side-nav-search">
+        <a href=".." class="icon icon-home"> Legato</a>
+        <div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+	<ul class="current">
+	  
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="..">Home</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../installation/">Installation</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../routing/">Routing</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../controller/">Controllers</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../views/">Views</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../database/">Database</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../models/">Model</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../validation/">Validation</a>
+	    </li>
+          
+            <li class="toctree-l1 current">
+		
+    <a class="current" href="./">Sending Mail</a>
+    <ul class="subnav">
+            
+    <li class="toctree-l2"><a href="#smtp-setup">SMTP Setup</a></li>
+    
+
+    <li class="toctree-l2"><a href="#mailgun-setup">Mailgun Setup</a></li>
+    
+
+    <li class="toctree-l2"><a href="#sending-mail">Sending Mail</a></li>
+    
+        <ul>
+        
+            <li><a class="toctree-l3" href="#sending-mail-with-template">Sending Mail with Template</a></li>
+        
+            <li><a class="toctree-l3" href="#sending-mail-with-attachment">Sending Mail with Attachment</a></li>
+        
+        </ul>
+    
+
+    </ul>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../console/">Legato Console</a>
+	    </li>
+          
+        </ul>
+      </div>
+      &nbsp;
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+        <a href="..">Legato</a>
+      </nav>
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="..">Docs</a> &raquo;</li>
+    
+      
+    
+    <li>Sending Mail</li>
+    <li class="wy-breadcrumbs-aside">
+      
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main">
+            <div class="section">
+              
+                <p>The Legato framework provides support for email sending using SMTP (Gmail, Mailgun, etc,) and Mailgun API. The Legato Mail class is built on top of Swiftmailer library.</p>
+<h3 id="smtp-setup">SMTP Setup</h3>
+<p>To send mail using SMTP first update your <code>.env</code> file as follows: </p>
+<p><strong>Driver</strong></p>
+<p>set <code>MAIL_DRIVER=smtp</code></p>
+<p><strong>Credentials</strong></p>
+<pre><code>
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USERNAME=your_smtp_username
+SMTP_PASSWORD=your_smtp_password
+
+</code></pre>
+
+<h3 id="mailgun-setup">Mailgun Setup</h3>
+<p>To send mail using Mailgun API first update your <code>.env</code> file as follows: </p>
+<p><strong>Driver</strong></p>
+<p>set <code>MAIL_DRIVER=mailgun</code></p>
+<p><strong>Credentials</strong></p>
+<pre><code>
+MAILGUN_DOMAIN=your_mailgun_domain
+MAILGUN_SECRET=your_mailgun_api_key
+
+</code></pre>
+
+<h2 id="sending-mail">Sending Mail</h2>
+<p>To send an email simply do the following:</p>
+<pre><code class="php">
+&lt;?php
+
+use Legato\Framework\Mail\Mail;
+
+ $params = [
+            'to' =&gt; ['example@test.com' =&gt; 'name'], //recipient name is optional
+            'from' =&gt; ['no-reply@legato.com' =&gt; 'name'], //sender name is optional
+            'subject' =&gt; 'Sending mail from Legato Framework',
+            'body' =&gt; 'This is the content'
+        ];
+
+ $result = Mail::send($params);      
+
+</code></pre>
+
+<p>if your mail driver is set to SMTP <code>$result</code> variable will contain an integer which is the number of recipients that successfully sent to. if you're using mailgun as your driver you should access the message property of the <code>$result</code> variable to see the response.</p>
+<h3 id="sending-mail-with-template">Sending Mail with Template</h3>
+<p>You can also specify a file that contains the body of the mail, to so that you first have create the file inside <code>resources/views</code> folder, for example lets say you want to all your email templates in a folder name emails you can do the following </p>
+<p>create the folder in the right location <code>resources/views/emails</code> then create the actual file lets say welcome.php</p>
+<p>to send the mail using the file do the following</p>
+<pre><code class="php">
+&lt;?php  
+
+$params = [
+     'to' =&gt; ['example@test.com' =&gt; 'name'],
+     'from' =&gt; ['no-reply@legato.com' =&gt; 'name'],
+     'subject' =&gt; 'Sending mail from Legato Framework',
+     'body' =&gt; ['text' =&gt; 'This is the test that will be inserted into the view', 'name' =&gt; 'Jake Pattern'],
+     'view' =&gt; 'emails/welcome.php',
+ ];
+
+$result = Mail::send($params);
+
+</code></pre>
+
+<p>$param['body'] should be an array of key/value pairs the key can be accessed inside the view like so: </p>
+<pre><code>
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot;&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;IE=edge&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+
+&lt;/head&gt;
+&lt;body&gt;
+    Dear &lt;?php echo $data['name']?&gt;,
+
+    &lt;p&gt;
+        &lt;?php echo $data['text'] ?&gt;
+    &lt;/p&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+
+</code></pre>
+
+<p><code>$data['text']</code> will be 'This is the test that will be inserted into the view' while <code>$data['name']</code> will be 'Jake Pattern'</p>
+<h3 id="sending-mail-with-attachment">Sending Mail with Attachment</h3>
+<p>To add an attachment to your mail simple add a <code>file</code> key to the <code>$params</code> array like so</p>
+<pre><code class="php">
+&lt;?php
+
+$params = [
+     ...,
+     'file' =&gt; 'path_to_file',
+ ];
+
+$result = Mail::send($params);
+
+</code></pre>
+
+<p><strong>Legato current supports single file attachment. </strong></p>
+<p><strong>Setting replyTo Address</strong></p>
+<p>To set a reply to address simple add <code>replyTo</code> key to your <code>$params</code> array like so</p>
+<pre><code class="php">
+&lt;?php
+
+$params = [
+     ...,
+     'replyTo' =&gt; 'reply@legato.com',
+ ];
+
+</code></pre>
+
+<p><strong>Adding Carbon Copy (cc) Addresses</strong></p>
+<p>To add cc addresses simple add <code>cc</code> key to your <code>$params</code> array like so</p>
+<pre><code class="php">
+&lt;?php
+
+$params = [
+     ...,
+     'cc' =&gt; ['cc_1@legato.com' =&gt; 'John Doe', 'cc_1@legato.com'], 
+ ];
+
+</code></pre>
+
+<p><strong>Adding Blind Carbon Copy (bcc) Addresses</strong></p>
+<p>To add bcc addresses simple add <code>bcc</code> key to your <code>$params</code> array like so</p>
+<pre><code class="php">
+&lt;?php
+
+$params = [
+     ...,
+     'bcc' =&gt; ['bcc_1@legato.com' =&gt; 'John Doe', 'bcc_1@legato.com'], 
+ ];
+
+</code></pre>
+
+<p><strong>Note that when using Mailgun API bcc and cc addresses will be combined with to address and all recipients can see who each others email address</strong></p>
+              
+            </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+        <a href="../console/" class="btn btn-neutral float-right" title="Legato Console">Next <span class="icon icon-circle-arrow-right"></span></a>
+      
+      
+        <a href="../validation/" class="btn btn-neutral" title="Validation"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+    <p>&copy; 2026 <a href="https://github.com/iXluda-Tech">iXluda-Tech</a>. All rights reserved.</p></div>
+
+  Maintained by <a href="https://github.com/iXluda-Tech">iXluda-Tech</a>. Built with <a href="http://www.mkdocs.org">MkDocs</a> using the <a href="https://github.com/snide/sphinx_rtd_theme">Read the Docs</a> theme.
+</footer>
+      
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" style="cursor: pointer">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      
+      
+        <span><a href="../validation/" style="color: #fcfcfc;">&laquo; Previous</a></span>
+      
+      
+        <span style="margin-left: 15px"><a href="../console/" style="color: #fcfcfc">Next &raquo;</a></span>
+      
+    </span>
+</div>
+    <script>var base_url = '..';</script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/require.js"></script>
+      <script src="../search/search.js"></script>
+
+</body>
+</html>

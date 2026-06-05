@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<!--[if IE 8]><html class="no-js lt-ie9" lang="en" > <![endif]-->
+<!--[if gt IE 8]><!--> <html class="no-js" lang="en" > <!--<![endif]-->
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  
+  <link rel="shortcut icon" href="../img/favicon.ico">
+  <title>Upgrade From 1.1.1 to 1.1.2 - Legato Framework | iXluda-Tech</title>
+  <link href='https://fonts.googleapis.com/css?family=Lato:400,700|Roboto+Slab:400,700|Inconsolata:400,700' rel='stylesheet' type='text/css'>
+
+  <link rel="stylesheet" href="../css/theme.css" type="text/css" />
+  <link rel="stylesheet" href="../css/theme_extra.css" type="text/css" />
+  <link rel="stylesheet" href="../css/highlight.css">
+  
+  <script>
+    // Current page data
+    var mkdocs_page_name = "Upgrade From 1.1.1 to 1.1.2";
+    var mkdocs_page_input_path = "UPGRADE-1.1.2.md";
+    var mkdocs_page_url = "/UPGRADE-1.1.2/";
+  </script>
+  
+  <script src="../js/jquery-2.1.1.min.js"></script>
+  <script src="../js/modernizr-2.8.3.min.js"></script>
+  <script type="text/javascript" src="../js/highlight.pack.js"></script> 
+  
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+
+    
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+      <div class="wy-side-nav-search">
+        <a href=".." class="icon icon-home"> Legato</a>
+        <div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="main navigation">
+	<ul class="current">
+	  
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="..">Home</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../installation/">Installation</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../routing/">Routing</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../controller/">Controllers</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../views/">Views</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../database/">Database</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../models/">Model</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../validation/">Validation</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../mail/">Sending Mail</a>
+	    </li>
+          
+            <li class="toctree-l1">
+		
+    <a class="" href="../console/">Legato Console</a>
+	    </li>
+          
+            <li class="toctree-l1 current">
+		
+    <a class="current" href="./">Upgrade From 1.1.1 to 1.1.2</a>
+    <ul class="subnav">
+            
+    <li class="toctree-l2"><a href="#middleware">Middleware</a></li>
+    
+
+    <li class="toctree-l2"><a href="#twig-template">Twig Template</a></li>
+    
+
+    <li class="toctree-l2"><a href="#dependency-injection">Dependency Injection</a></li>
+    
+
+    <li class="toctree-l2"><a href="#authentication-and-encryption-support">Authentication And Encryption Support</a></li>
+    
+
+    </ul>
+	    </li>
+          
+        </ul>
+      </div>
+      &nbsp;
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+
+      
+      <nav class="wy-nav-top" role="navigation" aria-label="top navigation">
+        <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+        <a href="..">Legato</a>
+      </nav>
+
+      
+      <div class="wy-nav-content">
+        <div class="rst-content">
+          <div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="..">Docs</a> &raquo;</li>
+    
+      
+    
+    <li>Upgrade From 1.1.1 to 1.1.2</li>
+    <li class="wy-breadcrumbs-aside">
+      
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main">
+            <div class="section">
+              
+                <p>Follow this simple guide to update from 1.1.1 to 1.1.2, this guide assumes you have 
+already update to 1.1.2 via composer.</p>
+<h3 id="middleware">Middleware</h3>
+<p>In order to take advantage of auto registration of application boot middleware's, you will have to place a new file 
+named register.php in the middleware folder. Inside the file you can register 
+middleware's that will be triggered when the application is booting.</p>
+<p>example: </p>
+<pre><code class="php">&lt;?php
+
+return [
+    /**
+         * Register middleware that you want to be executed while the app is booting
+         * Array: key = Fully qualified class name and value is method to trigger
+         */
+        'boot' =&gt; [
+            \App\Middleware\CSRFVerification::class =&gt; 'handle', // default
+            ...
+        ],
+];
+</code></pre>
+
+<p>The format is class name as keys while the method to be executed as value so in the 
+example above <code>\App\Middleware\CSRFVerification::class</code> is the class while 
+<code>handle</code> is the method.</p>
+<h3 id="twig-template">Twig Template</h3>
+<p>Legato now allow you to register as many Twig extensions that your application
+needs when you're using Twig as your template, to take advantage of this update the file 
+<code>twig.php</code> which is in the config folder like so:</p>
+<pre><code class="php">&lt;?php
+
+return [
+    'twig_global' =&gt; [
+        'app_name' =&gt; config('APP_NAME', 'Legato Framework'),
+    ],
+    'extensions' =&gt; [
+        'global' =&gt; \Legato\Framework\TwigGlobal::class, // default
+        'debug' =&gt; \Twig_Extension_Debug::class, // default
+        ...
+    ],
+];
+
+</code></pre>
+
+<p>Add the key <code>APP_ENV</code> to your <code>.env</code> file, the value of this variable will be used to determine
+if the dump extension will be registered when using twig template, you can set this to true or false.</p>
+<pre><code class="env">
+APP_ENV=true //the dump extension will be added to twig environment
+
+</code></pre>
+
+<p><strong>Note:</strong> Set <code>APP_ENV</code> to false in production environment</p>
+<h3 id="dependency-injection">Dependency Injection</h3>
+<p>In Legato 1.1.2 you can now specify classes that should be binded  into IOC 
+automatically, these are classes you want to inject into other classes during instantiation, to take advantage of this feature you need to
+ add a new file <code>app.php</code> inside the config folder and update the <code>dependencies</code> array like so:</p>
+<pre><code class="php">&lt;?php
+
+return [
+     /**
+      * class that should be automatically resolved by the IOC
+      * value can be: shared, bind, singleton
+      */
+     'dependencies' =&gt; [
+        //example: \Legato\Framework\Request::class =&gt; 'shared',
+     ]
+ ];
+
+</code></pre>
+
+<p><strong>Note:</strong> if you want the dependency to be shared then set the value to <code>shared</code>, 
+ if you want to bind the dependency as <code>singleton</code> 
+ otherwise just set it to <code>bind</code></p>
+<h3 id="authentication-and-encryption-support">Authentication And Encryption Support</h3>
+<p>To take advantage of Authentication and Encryption support update <code>app.php</code> as shown below:</p>
+<pre><code class="php">&lt;?php 
+
+return [
+      /*
+       * class that should be automatically resolved by the IOC
+       * value can be: shared, bind, singleton
+       */
+      'dependencies' =&gt; [
+         //example: \Legato\Framework\Request::class =&gt; 'shared',
+      ],
+      'auth' =&gt; [
+          'fields' =&gt; ['username', 'email'],
+          'model' =&gt; \App\Models\User::class,
+          'activation' =&gt; [], //column name =&gt; value
+      ],
+      'encryption' =&gt; [
+          'key' =&gt; 'euyq74taeoqiertpeuyq74taeoqiertp',
+          'cipher' =&gt; 'AES-128-CBC'
+      ]
+  ];
+
+</code></pre>
+
+<p><strong>Note:</strong> complete docs for Authentication and encryption will be added soon.</p>
+              
+            </div>
+          </div>
+          <footer>
+  
+    <div class="rst-footer-buttons" role="navigation" aria-label="footer navigation">
+      
+      
+        <a href="../console/" class="btn btn-neutral" title="Legato Console"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+      
+    </div>
+  
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+    <p>&copy; 2026 <a href="https://github.com/iXluda-Tech">iXluda-Tech</a>. All rights reserved.</p></div>
+
+  Maintained by <a href="https://github.com/iXluda-Tech">iXluda-Tech</a>. Built with <a href="http://www.mkdocs.org">MkDocs</a> using the <a href="https://github.com/snide/sphinx_rtd_theme">Read the Docs</a> theme.
+</footer>
+      
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" style="cursor: pointer">
+    <span class="rst-current-version" data-toggle="rst-current-version">
+      
+      
+        <span><a href="../console/" style="color: #fcfcfc;">&laquo; Previous</a></span>
+      
+      
+    </span>
+</div>
+    <script>var base_url = '..';</script>
+    <script src="../js/theme.js"></script>
+      <script src="../search/require.js"></script>
+      <script src="../search/search.js"></script>
+
+</body>
+</html>
